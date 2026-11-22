@@ -1,5 +1,6 @@
 import Link from "next/link";
-import Logo from "@/assets/icons/logo";
+import Image from "next/image";
+import { catalogLinks, phone, phoneHref, whatsapp } from "@/data/site";
 import SocialMediaList from "./ui/socialMediaList";
 
 const Footer = () => {
@@ -10,44 +11,38 @@ const Footer = () => {
         <div className="container">
           <div className="grid lg:grid-cols-3 grid-cols-1 items-center pt-[100px] pb-20">
             <div>
-              <Link href={""} className="text-primary-foreground">
-                <Logo height={"30"} width={"218"} />
+              <Link href="/" className="text-primary-foreground">
+                <Image src="/UnitLogoTwo.png" alt="UNIT DV" height={84} width={123} className="h-[84px] w-auto object-contain" />
               </Link>
               <h5 className="font-[family-name:var(--family)] xl:text-2xl text-xl font-semibold text-primary-foreground leading-160 pt-2.5 pb-3">
-                Shaping Interior Excellence
+                Загородные дома и бани
               </h5>
-              <SocialMediaList />
+              <SocialMediaList links={[{ label: "WhatsApp", href: whatsapp }]} />
             </div>
             <div className="mt-12 lg:mt-0 flex gap-x-10">
               <span className="h-[198px] w-[1px] bg-primary block my-2.5"></span>
               <div>
                 <h5 className="font-[family-name:var(--family)] text-2xl font-extrabold block text-primary-foreground leading-160 ">
-                  Address Spain:
+                  Каталог домов
                 </h5>
                 <span className="w-[99px] h-[1px] bg-primary block my-2.5"></span>
                 <div className="">
                   <p className="text-xl font-bold text-primary-foreground">
-                    Architronix,{" "}
+                    <Link href={`/category/${catalogLinks[0].slug}`}>{catalogLinks[0].title}</Link>
                   </p>
                   <p className="text-lg text-primary-foreground">
-                    Avda. Valencia, 3, 46891,{" "}
+                    <Link href={`/category/${catalogLinks[1].slug}`}>{catalogLinks[1].title}</Link>
                   </p>
                   <p className="text-lg  text-primary-foreground">
-                    Palomar (Valencia), SPAIN{" "}
+                    <Link href={`/category/${catalogLinks[2].slug}`}>{catalogLinks[2].title}</Link>
                   </p>
                 </div>
                 <div className="mt-[17px]">
-                  <Link
-                    href={"tel:+34962398486"}
-                    className="text-lg block text-primary-foreground hover-underline"
-                  >
-                    Phone: <span>+34 96 239 84 86</span>
+                  <Link href="/project-archive" className="text-lg block text-primary-foreground hover-underline">
+                    Другие проекты
                   </Link>
-                  <Link
-                    href={"mailto:hello@architronix.com"}
-                    className="text-lg block text-primary-foreground hover-underline"
-                  >
-                    Email: <span>hello@architronix.com</span>
+                  <Link href="/contact" className="text-lg block text-primary-foreground hover-underline">
+                    Обсудить проект
                   </Link>
                 </div>
               </div>
@@ -56,32 +51,32 @@ const Footer = () => {
               <span className="h-[198px] w-[1px] bg-primary block my-2.5"></span>
               <div>
                 <h5 className="font-[family-name:var(--family)] text-2xl font-extrabold inline-block text-primary-foreground leading-160 ">
-                  Address USA:
+                  Контакты UNIT DV
                 </h5>
                 <span className="w-[99px] h-[1px] bg-primary block my-2.5"></span>
                 <div className="mt-[18px]">
                   <p className="text-xl font-bold text-primary-foreground">
-                    Architronix Inc,{" "}
+                    UNIT DV
                   </p>
                   <p className="text-lg text-primary-foreground">
-                    208 English Road, High Point,{" "}
+                    Подбор проекта и комплектации
                   </p>
                   <p className="text-lg  text-primary-foreground">
-                    NC 27262, USA{" "}
+                    Доставка и монтаж
                   </p>
                 </div>
                 <div className="mt-[17px]">
                   <Link
-                    href={"tel:+34962398486"}
+                    href={phoneHref}
                     className="text-lg block text-primary-foreground hover-underline"
                   >
-                    Phone: <span>+336 885 6670</span>
+                    <span>{phone}</span>
                   </Link>
                   <Link
-                    href={"mailto:hello@architronix.com"}
+                    href={whatsapp}
                     className="text-lg block text-primary-foreground hover-underline"
                   >
-                    Email: <span>hello@architronix.com</span>
+                    <span>Написать в WhatsApp</span>
                   </Link>
                 </div>
               </div>
@@ -90,10 +85,10 @@ const Footer = () => {
           <hr className="bg-pritext-primary-foreground" />
           <div className="py-8 lg:flex justify-between items-center">
             <span className="text-sm text-primary-foreground block">
-              Made with Love by <Link href={""}>ThemePerch</Link>{" "}
+              Проектирование и производство домов
             </span>
             <span className="text-sm text-primary-foreground block mt-3 lg:mt-0">
-              &copy; {currentYear}, Architronix, All Rights Reserved
+              &copy; {currentYear}, UNIT DV
             </span>
           </div>
         </div>

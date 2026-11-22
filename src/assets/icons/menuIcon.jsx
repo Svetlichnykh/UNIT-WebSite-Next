@@ -1,6 +1,6 @@
 import React from "react";
 
-const MenuIcon = () => {
+const MenuIcon = ({ color = "#253B2F" }) => {
   return (
     <svg
       width="40"
@@ -14,7 +14,7 @@ const MenuIcon = () => {
         y1="1.5"
         x2="38.5"
         y2="1.5"
-        stroke="#253B2F"
+        stroke={color}
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -23,7 +23,7 @@ const MenuIcon = () => {
         y1="11.5"
         x2="38.5"
         y2="11.5"
-        stroke="#253B2F"
+        stroke={color}
         strokeWidth="3"
         strokeLinecap="round"
       />
@@ -32,7 +32,7 @@ const MenuIcon = () => {
         y1="21.5"
         x2="38.5"
         y2="21.5"
-        stroke="#253B2F"
+        stroke={color}
         strokeWidth="3"
         strokeLinecap="round"
       />

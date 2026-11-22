@@ -4,21 +4,13 @@ import Image from "next/image";
 import Link from "next/link";
 import DropDownMenu from "./dropDownMenu";
 import MegaMenu from "./megaMenu";
-import Search from "@/assets/icons/search";
 import { menuList } from "@/lib/fackData/menuList";
-import Offcanvas from "./offCanvas";
-import Cart from "./cart";
-import { cn, countCartProductQuantity } from "@/lib/utils";
-import ShopCart from "@/assets/icons/shopCart";
-import { useSelector } from "react-redux";
+import { cn } from "@/lib/utils";
 import { usePathname } from "next/navigation";
 import useActiveNavLink from "@/hooks/useActiveNavLink";
 import useStickyHeader from "@/hooks/useStickyHeader";
 
 const BottomNavbar = ({ linkColor }) => {
-  const { products } = useSelector((state) => state.addToCart);
-  const [offcanvaseActive, setOffcanvaseActive] = useState(false);
-  const [cartActive, setCartActive] = useState(false);
   const LogoLink = useRef(null);
   useStickyHeader(linkColor);
   const pathName = usePathname();
@@ -101,37 +93,9 @@ const BottomNavbar = ({ linkColor }) => {
                 </li>
               );
             })}
-            <li
-              className={cn(
-                `other_icon text-primary-foreground px-6 cursor-pointer ${linkColor}`,
-              )}
-              onClick={() => setOffcanvaseActive(true)}
-            >
-              <Search height={"24"} width={"24"} />
-            </li>
-            <li
-              className={cn(
-                `other_icon text-primary-foreground pl-6 cursor-pointer flex relative ${linkColor}`,
-              )}
-              onClick={() => setCartActive(true)}
-            >
-              <ShopCart height={"24"} width={"24"} />
-              {products.length ? (
-                <span className="font-medium flex items-center justify-center text-secondary-foreground text-sm absolute -top-3 -right-4 w-6 h-6 bg-primary rounded-full">
-                  {countCartProductQuantity(products)}
-                </span>
-              ) : (
-                ""
-              )}
-            </li>
           </ul>
         </nav>
       </div>
-      <Offcanvas
-        setOffcanvaseActive={setOffcanvaseActive}
-        offcanvaseActive={offcanvaseActive}
-      />
-      <Cart setCartActive={setCartActive} cartActive={cartActive} />
     </>
   );
 };

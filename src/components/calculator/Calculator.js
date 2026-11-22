@@ -15,7 +15,7 @@ import {
     CarouselPrevious,
 } from "@/components/ui/carousel";
 
-const Calculator = ({ calculatorData }) => {
+const Calculator = ({ calculatorData, demoProjectName }) => {
   const blocksData = calculatorData.blocksData;
   const calculatorGroups = calculatorData.calculatorGroups;
   const terraceBlock = calculatorData.terraceBlock;
@@ -1337,9 +1337,11 @@ const Calculator = ({ calculatorData }) => {
             <Link
               className="button button-yellow-outline no-link"
               id="wa-check-summary"
-              href="https://wa.me/79145445585?text=%20Здравствуйте!%20Хочу%20получить%20расцветку%20дома%20на%20МКЦ-08"
+              href={demoProjectName
+                ? `https://wa.me/79145445585?text=${encodeURIComponent(`Здравствуйте! Хочу уточнить комплектацию проекта ${demoProjectName}.`)}`
+                : "https://wa.me/79145445585?text=%20Здравствуйте!%20Хочу%20получить%20расцветку%20дома%20на%20МКЦ-08"}
             >
-              СОХРАНИТЬ РАСЧЁТ НА WA
+              {demoProjectName ? "УТОЧНИТЬ КОМПЛЕКТАЦИЮ" : "СОХРАНИТЬ РАСЧЁТ НА WA"}
             </Link>
 
             <span className="button button-yellow-outline disabled">

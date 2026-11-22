@@ -1,5 +1,5 @@
 "use client";
-import React, { useState } from "react";
+import React from "react";
 import TopNavbar from "./topNavbar";
 import MobileNavbar from "./mobileNavbar";
 import Logo from "@/assets/icons/logo";
@@ -7,20 +7,11 @@ import Link from "next/link";
 import { menuListTwo } from "@/lib/fackData/menuListTwo";
 import DropDownMenu from "./dropDownMenu";
 import MegaMenuTwo from "./megaMenuTwo";
-import Search from "@/assets/icons/search";
-import ShopCart from "@/assets/icons/shopCart";
-import Offcanvas from "./offCanvas";
-import Cart from "./cart";
-import { countCartProductQuantity } from "@/lib/utils";
-import { useSelector } from "react-redux";
 import { usePathname } from "next/navigation";
 import useActiveNavLink from "@/hooks/useActiveNavLink";
 import useStickyHeader from "@/hooks/useStickyHeader";
 
 const HeaderFour = () => {
-  const { products } = useSelector((state) => state.addToCart);
-  const [offcanvaseActive, setOffcanvaseActive] = useState(false);
-  const [cartActive, setCartActive] = useState(false);
 
   useStickyHeader();
   const pathName = usePathname();
@@ -85,34 +76,9 @@ const HeaderFour = () => {
                     );
                   },
                 )}
-                <li
-                  className="other_icon text-primary-foreground px-6  cursor-pointer"
-                  onClick={() => setOffcanvaseActive(true)}
-                >
-                  <Search height={"24"} width={"24"} />
-                </li>
-                <li
-                  className="other_icon text-primary-foreground pl-6 relative cursor-pointer flex items-center"
-                  onClick={() => setCartActive(true)}
-                >
-                  <ShopCart height={"24"} width={"24"} />
-                  {products.length ? (
-                    <span className="font-medium flex items-center justify-center text-secondary-foreground text-sm absolute -top-3 -right-4 w-6 h-6 bg-primary rounded-full">
-                      {countCartProductQuantity(products)}
-                    </span>
-                  ) : (
-                    ""
-                  )}
-                </li>
               </ul>
             </nav>
           </div>
-          <Offcanvas
-            setOffcanvaseActive={setOffcanvaseActive}
-            offcanvaseActive={offcanvaseActive}
-            bg_muted={"bg-muted"}
-          />
-          <Cart setCartActive={setCartActive} cartActive={cartActive} />
         </div>
       </div>
       <div className="xl:hidden block">

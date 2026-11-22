@@ -1,6 +1,5 @@
 "use client";
 import React, { useRef } from "react";
-import Link from "next/link";
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Pagination, Navigation, Autoplay } from "swiper/modules";
 import "swiper/css";
@@ -8,7 +7,7 @@ import SectionTitle from "../ui/sectionTitle";
 
 import RightArrow from "@/assets/icons/rightArrow";
 import { cn } from "@/lib/utils";
-import ButtonOutline from "../ui/buttons/buttonOutline";
+import ProposalDownload from "@/components/ui/proposalDownload";
 import ButtonFill from "../ui/buttons/buttonFill";
 import { projectsData } from "@/lib/fackData/projectsData";
 
@@ -21,7 +20,7 @@ const ProjectsSlider = ({ text_muted, bg_muted }) => {
       return `
                     <div class='opacity-0 relative h-0 translate-y-15 ${className}'>
                         <h2 class='text-secondary-foreground leading-110 [font-size:_clamp(38px,5vw,58px)] font-extrabold mb-4'>${projectsData[index].project_name}</h2>
-                        <a href="/project-single" class='text-secondary-foreground mt-[30px] text-xl'>${projectsData[index].project_desc}</a>
+                        <a href="${projectsData[index].link}" class='text-secondary-foreground mt-[30px] text-xl'>${projectsData[index].project_desc}</a>
                     </div>
                     `;
     },
@@ -87,14 +86,7 @@ const ProjectsSlider = ({ text_muted, bg_muted }) => {
                           {project_type}
                         </span>
                       </h6>
-                      <Link
-                        href={"/project-archive"}
-                        className="4xl:block hidden"
-                      >
-                        <ButtonOutline className="border-secondary text-secondary-foreground sm:px-10 px-3 whitespace-nowrap hover:border-primary">
-                          Скачать КП
-                        </ButtonOutline>
-                      </Link>
+                      <ProposalDownload className="hidden 4xl:inline-flex" />
                     </div>
                   </div>
                 </SwiperSlide>
@@ -110,6 +102,7 @@ const ProjectsSlider = ({ text_muted, bg_muted }) => {
           >
             {" "}
           </div>
+          <ProposalDownload className="mx-4 inline-flex 4xl:hidden" />
           <div className="flex items-end sm:gap-5 gap-2 self-start mt-4">
             <div onClick={() => swiperRef.current?.slidePrev()}>
               <ButtonFill

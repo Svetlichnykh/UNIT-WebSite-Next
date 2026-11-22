@@ -9,16 +9,18 @@ import {
   cardSlideAnimationRightDelay,
 } from "@/lib/utils";
 
-export const metadata = {
-  title: "Architronix -- Home-1",
-  description: "Architronix is a next js and tailwind css website",
-};
-
 import { notFound } from "next/navigation";
 import { Categories } from "@/data/categories";
 
 export function generateStaticParams() {
   return Object.keys(Categories).map((slug) => ({ slug }));
+}
+
+export async function generateMetadata({ params }) {
+  const { slug } = await params;
+  const category = Categories[slug];
+  if (!category) return {};
+  return { title: `${category.title} | UNIT DV`, description: category.description };
 }
 
 export default async function Home3({ params }) {
@@ -38,12 +40,12 @@ export default async function Home3({ params }) {
           <SectionTitle
             sectionName={"Монтаж"}
             sectionTitle={"Монтаж любого дома до 10 дней"}
-            sectionDesc={[
+            sectionDesc={slug === "panel-houses" ? [
               "Нет стройки на участке",
               "30+ специалистов в штате",
               "10 этапов контроля качества",
               "25 лет гарантии",
-            ]}
+            ] : data.description}
           />
         </div>
         <div className="lg:pt-30 2sm:pt-20 pt-14">

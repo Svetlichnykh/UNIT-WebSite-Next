@@ -15,7 +15,8 @@ export const projectsData = [
     area: "2 этажа",
     project_year: "910 м²",
     project_type: "Гостиничный бизнес",
-    link: "/project-single",
+    slug: "hotel",
+    link: "/project-archive/hotel",
   },
 
   {
@@ -28,7 +29,8 @@ export const projectsData = [
     area: "3 этажа",
     project_year: "476 м²",
     project_type: "Девелопмент",
-    link: "/project-single",
+    slug: "apartment-building",
+    link: "/project-archive/apartment-building",
   },
 
   {
@@ -41,7 +43,8 @@ export const projectsData = [
     area: "1 этаж",
     project_year: "163 м²",
     project_type: "Социальное",
-    link: "/project-single",
+    slug: "boarding-house",
+    link: "/project-archive/boarding-house",
   },
 
   {
@@ -54,7 +57,8 @@ export const projectsData = [
     area: "1 этаж",
     project_year: "69 м²",
     project_type: "Социальное",
-    link: "/project-single",
+    slug: "medical-station",
+    link: "/project-archive/medical-station",
   },
 
   {
@@ -67,6 +71,7 @@ export const projectsData = [
     area: "1 этаж",
     project_year: "59 м²",
     project_type: "Туризм / арендный бизнес",
-    link: "/project-single",
+    slug: "duplex",
+    link: "/project-archive/duplex",
   },
 ];

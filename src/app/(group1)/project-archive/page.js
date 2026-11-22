@@ -9,8 +9,8 @@ import {
 } from "@/lib/utils";
 
 export const metadata = {
-  title: "Architronix -- Product Archive",
-  description: "Architronix is a next js and tailwind css website",
+  title: "Другие проекты | UNIT DV",
+  description: "Проекты UNIT DV для бизнеса и социальных задач.",
 };
 
 const ProjectArchive = () => {
@@ -18,9 +18,9 @@ const ProjectArchive = () => {
     <section>
       <div className="container-fluid ">
         <SectionTitle
-          sectionName={"Archive"}
-          sectionTitle={"A Journey Through Our Past Projects"}
-          sectionDesc={"Exploring the Tapestry of Our Design Legacy"}
+          sectionName={"Проекты"}
+          sectionTitle={"Другие проекты"}
+          sectionDesc={"Гостиницы, малоэтажное жильё и социальные объекты."}
         />
       </div>
       <div className="lg:pt-30 2sm:pt-20 pt-14">
@@ -33,7 +33,8 @@ const ProjectArchive = () => {
               project_name,
               project_year,
               project_type,
-              location,
+              area,
+              client,
               link,
             }) => {
               if (id % 2 === 0) {
@@ -42,9 +43,7 @@ const ProjectArchive = () => {
                     key={id}
                     project_desc={project_desc}
                     project_img={project_img}
-                    project_type={project_type}
-                    location={location}
-                    project_year={project_year}
+                    details={[["Вместимость", client], ["Этажность", area], ["Площадь", project_year], ["Направление", project_type]]}
                     link={link}
                     project_name={project_name}
                     order={"lg:order-1 order-0"}
@@ -61,9 +60,7 @@ const ProjectArchive = () => {
                     key={id}
                     project_desc={project_desc}
                     project_img={project_img}
-                    project_type={project_type}
-                    location={location}
-                    project_year={project_year}
+                    details={[["Вместимость", client], ["Этажность", area], ["Площадь", project_year], ["Направление", project_type]]}
                     link={link}
                     project_name={project_name}
                     position={

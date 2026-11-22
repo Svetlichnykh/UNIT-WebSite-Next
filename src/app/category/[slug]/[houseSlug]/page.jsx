@@ -1,5 +1,6 @@
 import { notFound } from "next/navigation";
 import { Categories } from "@/data/categories";
+import Feedback from "@/components/section/feedback";
 import Title from "@/components/ui/title";
 import Calculator from "@/components/calculator/Calculator";
 import ProjectSingleSliderOne from "@/components/section/projectSingle/projectSingleSliderOne";
@@ -10,6 +11,12 @@ import React from "react";
 import BannerCarousel from "@/components/banner-carousel/banner-carousel";
 import SectionTitle from "@/components/ui/sectionTitle";
 import OutlineSvgText from "@/components/ui/outlineSvgText";
+
+export function generateStaticParams() {
+  return Object.entries(Categories).flatMap(([slug, { houses }]) =>
+    houses.map(({ slug: houseSlug }) => ({ slug, houseSlug })),
+  );
+}
 
 export async function generateMetadata({ params }) {
   const { slug, houseSlug } = await params;
@@ -56,6 +63,17 @@ export default async function HousePage({ params }) {
     notFound();
   }
 
+  const isReadyProject = Boolean(house.calculatorData);
+  const projectDetails = house.project_details ?? (
+    Number(house.project_bedrooms) > 0
+      ? [{ label: "спальни", render: house.project_bedrooms }]
+      : []
+  );
+  const projectAreas = house.project_areas ?? [
+    { label: "площадь", render: `${house.project_area.replace(".", ",")} м²` },
+    { label: "базовая цена", render: `${house.project_price} ₽` },
+  ];
+
   return (
     <>
       <section className="blog-single overflow-hidden">
@@ -75,19 +93,19 @@ export default async function HousePage({ params }) {
                 </h1>
                 <span className="inline-block w-[300px] h-[1px] bg-primary"></span>
                 <p className="text-2xl sm:text-3xl 2sm:text-4xl !leading-160 text-primary-foreground mt-[18px]">
-                  {house.long_description}
+                  {house.long_description ?? house.project_desc}
                 </p>
               </div>
               <div className=" bg-primary py-5 sm:px-[45px] px-5 lg:-mt-[210px] z-30">
                 <Title
-                  title_text={house.small_description}
+                  title_text={house.small_description ?? "О проекте"}
                   className={
                     "text-secondary-foreground mt-10 2sm:text-6xl text-white"
                   }
                 />
                 <ul className="pb-7.5 pt-[50px] flex lg:flex-col flex-row flex-wrap lg:flex-nowrap gap-x-7 lg:gap-x-0 gap-12 ">
-                  {house.project_details &&
-                    house.project_details
+                  {projectDetails &&
+                    projectDetails
                       .filter((item) => item.render)
                       .map((item, index) => (
                         <li key={index} className={"flex items-end gap-4"}>
@@ -100,7 +118,7 @@ export default async function HousePage({ params }) {
                         </li>
                       ))}
 
-                  {house.project_areas && (
+                  {projectAreas && (
                     <li className={"flex items-end gap-4 md:-translate-y-12"}>
                         <OutlineSvgText
                             classnames={`font-[family-name:var(--family)] leading-[100%]  text-white stroke-white w-[70px] flex justify-center items-center`}
@@ -109,7 +127,7 @@ export default async function HousePage({ params }) {
                         />
 
                       <ul className="flex flex-col items-start justify-start md:pb-3">
-                        {house.project_areas
+                        {projectAreas
                           .filter((item) => item.render)
                           .map((item, index) => (
                             <li key={index} className="text-secondary-foreground block text-sm  mb-1.5 text-white uppercase">
@@ -124,21 +142,30 @@ export default async function HousePage({ params }) {
             </div>
           </div>
 
-          <Calculator calculatorData={house.calculatorData} />
+          {isReadyProject ? (
+            <>
+              <Calculator calculatorData={house.calculatorData} />
 
-          <Banner />
-          <SectionTitle
-            sectionName={"Фотогалерея"}
-            sectionTitle={"Фотогалерея"}
-            no_line={true}
-          />
-          <ProjectSingleSliderOne projectImgList={house.sliderImages} />
-          <SectionTitle
-            sectionName={"Состав дома"}
-            sectionTitle={"Состав дома"}
-            no_line={true}
-          />
-          <ShopSlider data={productData} />
+              <Banner />
+              <SectionTitle
+                sectionName={"Фотогалерея"}
+                sectionTitle={"Фотогалерея"}
+                no_line={true}
+              />
+              <ProjectSingleSliderOne projectImgList={house.sliderImages} />
+              <SectionTitle
+                sectionName={"Состав дома"}
+                sectionTitle={"Состав дома"}
+                no_line={true}
+              />
+              <ShopSlider data={productData} />
+            </>
+          ) : (
+            <>
+              <Calculator calculatorData={Categories["panel-houses"].houses.find(({ slug }) => slug === "mkc-06").calculatorData} demoProjectName={house.project_name} />
+              <Feedback />
+            </>
+          )}
         </div>
       </section>
     </>

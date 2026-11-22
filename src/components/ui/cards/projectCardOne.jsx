@@ -10,6 +10,7 @@ const ProjectCardOne = ({
   order,
   position,
   project_area,
+  details,
   project_desc,
   project_img,
   project_price,
@@ -38,7 +39,7 @@ const ProjectCardOne = ({
                   loading="lazy"
                   placeholder="blur"
                   blurDataURL={staticBluarDataUrl}
-                  alt="project-img-1"
+                  alt={project_name}
                   width={"4000"}
                   height={"2500"}
                   className=" h-full"
@@ -61,30 +62,39 @@ const ProjectCardOne = ({
               </h3>
               <p className="text-secondary-foreground mb-7">{project_desc}</p>
               <ul className="mb-9">
-                <li className="flex  items-center mb-[6px]">
-                  <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
-                    Площадь:
-                  </span>
-                  <span className="font-medium text-secondary-foreground">
-                    {project_area} м<sup>2</sup>
-                  </span>
-                </li>
-                <li className="flex  items-center mb-[6px]">
-                  <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
-                    Спальни:
-                  </span>
-                  <span className="font-medium text-secondary-foreground">
-                    {project_bedrooms >= 1 ? `${project_bedrooms} шт.` : "нет"}
-                  </span>
-                </li>
-                <li className="flex  items-center mb-[6px]">
-                  <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
-                    Стоимость:
-                  </span>
-                  <span className="font-medium text-secondary-foreground">
-                    от {project_price} ₽
-                  </span>
-                </li>
+                {details ? details.map(([label, value]) => (
+                  <li key={label} className="flex flex-wrap items-center gap-x-2 mb-[6px] text-secondary-foreground">
+                    <span className="inline-block font-extrabold min-w-32">{label}:</span>
+                    <span className="font-medium">{value}</span>
+                  </li>
+                )) : (
+                  <>
+                    <li className="flex  items-center mb-[6px]">
+                      <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
+                        Площадь:
+                      </span>
+                      <span className="font-medium text-secondary-foreground">
+                        {project_area} м<sup>2</sup>
+                      </span>
+                    </li>
+                    <li className="flex  items-center mb-[6px]">
+                      <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
+                        Спальни:
+                      </span>
+                      <span className="font-medium text-secondary-foreground">
+                        {project_bedrooms >= 1 ? `${project_bedrooms} шт.` : "нет"}
+                      </span>
+                    </li>
+                    <li className="flex  items-center mb-[6px]">
+                      <span className="inline-block font-extrabold min-w-32 text-secondary-foreground">
+                        Стоимость:
+                      </span>
+                      <span className="font-medium text-secondary-foreground">
+                        от {project_price} ₽
+                      </span>
+                    </li>
+                  </>
+                )}
               </ul>
               <Link href={link}>
                 <ButtonFill

@@ -363,3 +363,7 @@ h4 {
         padding: 40px 0 !important;
     }
 }
+/* Keep the white mobile logo and menu legible when the transparent header sticks. */
+.unit-mobile-navbar-transparent.fixed {
+  background-color: var(--primary);
+}

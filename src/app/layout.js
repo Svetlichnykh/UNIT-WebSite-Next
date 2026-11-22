@@ -1,4 +1,3 @@
-import { Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 import favicon from "@/app/favicon.ico";
 import LayoutChildren from "@/lib/layoutChildren";
@@ -6,15 +5,9 @@ import ProgressCircle from "@/components/ui/scrollCircle";
 import HeaderThree from "@/components/header/headerThree";
 import Footer from "@/components/footer";
 
-const plus_jakarta_sans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  display: "swap",
-  variable: "--plus-jakarta-sans",
-});
-
 export const metadata = {
-  title: "Architronix",
-  description: "Architronix is a next js and tailwind css website",
+  title: "UNIT DV — загородные дома и бани",
+  description: "Каталог панельно-каркасных, загородных и банных домов UNIT DV.",
   icons: {
     icon: `${favicon.src}`,
   },
@@ -22,11 +15,8 @@ export const metadata = {
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
-      <body
-        className={`${plus_jakarta_sans.variable}`}
-        suppressHydrationWarning={true}
-      >
+    <html lang="ru">
+      <body suppressHydrationWarning>
         <div id="page-wrapper" className="!relative ">
           {/* ------ body line start */}
           <div className="w-full h-full fixed -z-[1] top-0 left-0 right-0 mx-auto page-lines">

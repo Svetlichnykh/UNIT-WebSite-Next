@@ -1,25 +1,15 @@
 "use client";
 import React, { useState } from "react";
 import Link from "next/link";
-import Logo from "@/assets/icons/logo";
 import MenuIcon from "@/assets/icons/menuIcon";
 import { IoMdClose } from "react-icons/io";
 import { menuList } from "@/lib/fackData/menuList";
-import Search from "@/assets/icons/search";
-import ShopCart from "@/assets/icons/shopCart";
-import { cn, countCartProductQuantity } from "@/lib/utils";
-import Offcanvas from "./offCanvas";
-import Cart from "./cart";
-import { useSelector } from "react-redux";
 import useOverflowHidden from "@/hooks/useOverflowHidden";
 import Image from "next/image";
 
-const MobileNavbar = () => {
-  const { products } = useSelector((state) => state.addToCart);
+const MobileNavbar = ({ transparent = false }) => {
   const [isMenuActive, setIsMenuActive] = useState(false);
   const [dropDownActive, setDropDownActive] = useState("");
-  const [offcanvaseActive, setOffcanvaseActive] = useState(false);
-  const [cartActive, setCartActive] = useState(false);
 
   useOverflowHidden(isMenuActive);
 
@@ -35,15 +25,15 @@ const MobileNavbar = () => {
   };
 
   return (
-    <div className="mobile-navbar">
-      <div className="bg-[#f9f9f9] relative overflow-x-clip px-2.5">
+    <div className={`mobile-navbar ${transparent ? "unit-mobile-navbar-transparent" : ""}`}>
+      <div className={`relative overflow-x-clip px-2.5 ${transparent ? "" : "bg-[#f9f9f9]"}`}>
         <div className="container-fluid ">
           <div className="flex items-center justify-between py-4">
             <Link href={"/"} className="text-primary-foreground">
               <Image
                 width={"100"}
                 height={"35"}
-                src={"/UnitLogoTwo.png"}
+                src={transparent ? "/UnitLogoOne.png" : "/UnitLogoTwo.png"}
                 alt=""
               />
             </Link>
@@ -53,7 +43,7 @@ const MobileNavbar = () => {
               >
                 <div className="flex justify-between items-center">
                   <Link href={"/"} className="text-primary-foreground">
-                    <Logo height={"31"} width={"219"} />
+                    <Image src="/UnitLogoTwo.png" alt="UNIT DV" height={31} width={219} className="h-[31px] w-auto object-contain" />
                   </Link>
                   <div onClick={() => setIsMenuActive(false)}>
                     <IoMdClose className="text-2xl cursor-pointer" />
@@ -149,53 +139,17 @@ const MobileNavbar = () => {
                       );
                     },
                   )}
-                  <div className="flex items-center pt-5">
-                    <li
-                      className={cn(
-                        `text-primary-foreground px-6  cursor-pointer`,
-                      )}
-                      onClick={() => {
-                        setOffcanvaseActive(true);
-                        setIsMenuActive(false);
-                      }}
-                    >
-                      <Search height={"24"} width={"24"} />
-                    </li>
-                    <li
-                      className={cn(
-                        `text-primary-foreground pl-6 flex items-center relative cursor-pointer`,
-                      )}
-                      onClick={() => {
-                        setCartActive(true);
-                        setIsMenuActive(false);
-                      }}
-                    >
-                      <ShopCart height={"24"} width={"24"} />
-                      {products.length ? (
-                        <span className="font-medium flex items-center justify-center text-secondary-foreground text-sm absolute -top-3 -right-4 w-6 h-6 bg-primary rounded-full">
-                          {countCartProductQuantity(products)}
-                        </span>
-                      ) : (
-                        ""
-                      )}
-                    </li>
-                  </div>
                 </ul>
               </nav>
               <div
-                className="text-primary-foreground"
+                className={transparent ? "text-white" : "text-primary-foreground"}
                 onClick={() => setIsMenuActive(true)}
               >
-                <MenuIcon className="cursor-pointer" />
+                <MenuIcon color={transparent ? "currentColor" : undefined} />
               </div>
             </div>
           </div>
         </div>
-        <Offcanvas
-          setOffcanvaseActive={setOffcanvaseActive}
-          offcanvaseActive={offcanvaseActive}
-        />
-        <Cart setCartActive={setCartActive} cartActive={cartActive} />
       </div>
     </div>
   );
