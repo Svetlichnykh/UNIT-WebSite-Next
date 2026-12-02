@@ -14,11 +14,14 @@ html {
 @font-face {
   font-family: "Montserrat-bold";
   src: url("/fonts/Montserrat-Bold.woff2") format("woff2");
+  /* Use the system fallback for the superscript two in area units. */
+  unicode-range: U+0-00B1, U+00B3-10FFFF;
 }
 
 @font-face {
   font-family: "Gotham Pro";
   src: url("/fonts/Gotham Pro.woff2") format("woff2");
+  unicode-range: U+0-00B1, U+00B3-10FFFF;
 }
 /* eslint-enable */
 
