@@ -17,6 +17,7 @@ const ProjectCardOne = ({
   project_bedrooms,
   project_name,
   link,
+  requestEstimate,
   imageVariants,
   cardVariants,
 }) => {
@@ -74,7 +75,7 @@ const ProjectCardOne = ({
                         Площадь:
                       </span>
                       <span className="font-medium text-secondary-foreground">
-                        {project_area} м<sup>2</sup>
+                        {project_area.replace(".", ",")}&nbsp;м²
                       </span>
                     </li>
                     <li className="flex  items-center mb-[6px]">
@@ -90,21 +91,28 @@ const ProjectCardOne = ({
                         Стоимость:
                       </span>
                       <span className="font-medium text-secondary-foreground">
-                        от {project_price} ₽
+                        {project_price ? `от ${project_price} ₽` : "По запросу"}
                       </span>
                     </li>
                   </>
                 )}
               </ul>
-              <Link href={link}>
-                <ButtonFill
-                  className={
-                    "border-secondary text-primary-foreground hover:text-secondary-foreground after:left-0 after:bg-secondary"
-                  }
+              {requestEstimate ? (
+                <a
+                  href="about:blank"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 bg-secondary border-2 border-secondary px-5 sm:px-10 py-3 text-primary-foreground font-bold"
                 >
-                  Подробнее <RightArrow width={"35"} height={"22"} />
-                </ButtonFill>
-              </Link>
+                  Получить расчёт <RightArrow width="35" height="22" />
+                </a>
+              ) : (
+                <Link href={link}>
+                  <ButtonFill className="border-secondary text-primary-foreground hover:text-secondary-foreground after:left-0 after:bg-secondary">
+                    Подробнее <RightArrow width="35" height="22" />
+                  </ButtonFill>
+                </Link>
+              )}
             </div>
           </motion.div>
         </div>

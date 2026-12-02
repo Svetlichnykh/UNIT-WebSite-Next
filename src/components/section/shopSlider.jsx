@@ -6,7 +6,7 @@ import "swiper/css";
 import ProductCard from "../ui/cards/productCard";
 import ProgressAndNatigation from "../ui/progressAndNatigation";
 
-const ShopSlider = ({ data, text_muted, bg_muted }) => {
+const ShopSlider = ({ data, text_muted }) => {
   const pagination = {
     clickable: true,
     el: ".progressbar-pagination",
@@ -37,16 +37,13 @@ const ShopSlider = ({ data, text_muted, bg_muted }) => {
             modules={[Pagination, Navigation]}
             className=""
           >
-            {data.map(({ id, product_name, product_img, price, rating }) => {
+            {data.map(({ id, product_name, product_img, price }) => {
               return (
                 <SwiperSlide key={id}>
                   <ProductCard
-                    id={id}
                     price={price}
                     product_img={product_img}
                     product_name={product_name}
-                    rating={rating}
-                    bg_muted={bg_muted}
                     text_muted={text_muted}
                   />
                 </SwiperSlide>

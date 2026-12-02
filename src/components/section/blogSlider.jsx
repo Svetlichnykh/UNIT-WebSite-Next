@@ -6,7 +6,7 @@ import "swiper/css";
 import ProgressAndNatigation from "../ui/progressAndNatigation";
 import BlogCard from "../ui/cards/blogCard";
 
-const BlogSlider = ({ data, text_muted }) => {
+const BlogSlider = ({ data, text_muted, linked }) => {
   const pagination = {
     clickable: true,
     el: ".progressbar-pagination",
@@ -39,6 +39,7 @@ const BlogSlider = ({ data, text_muted }) => {
           <SwiperSlide key={id}>
             <BlogCard
               date={date}
+              linked={linked}
               tag={tag}
               thumb={thumb}
               title={title}

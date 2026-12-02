@@ -24,7 +24,7 @@ const ServicesSlider = ({ text_muted, bg_muted }) => {
           sectionDesc={
             "Мы делимся нашим опытом бесплатно и помогаем от участка до новоселья"
           }
-          link={"/services"}
+          link={"/contact"}
           button_text={"Оставить заявку"}
           text_muted={text_muted}
           bg_muted={bg_muted}

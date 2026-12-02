@@ -15,6 +15,20 @@ export const metadata = {
   title: "Architronix -- Home-3",
   description: "Architronix is a next js and tailwind css website",
 };
+const articleTitles = [
+  "Как взять ипотеку под свой дом",
+  "Современные решения дизайна интерьера",
+  "Какой дом лучше выбрать для семьи из 5 человек",
+  "В какое время года лучше строить свой дом?",
+];
+
+const homeArticles = articleTitles.map((title, index) => ({
+  id: blogData[index].id,
+  thumb: blogData[index].thumb,
+  date: "14 января 2024",
+  title,
+}));
+
 const Home3 = () => {
   return (
     <>
@@ -22,7 +36,7 @@ const Home3 = () => {
         text={"Всего за 55 дней"}
         button={true}
         buttonText={"Выбрать дом"}
-        buttonHref={"/project-archive"}
+        buttonHref={"#house-types"}
         textArray={[
           "Свой  дом",
           "Своя  баня",
@@ -72,7 +86,7 @@ const Home3 = () => {
           />
         </div>
         <div className="container lg:pt-30 2sm:pt-20 pt-14">
-          <BlogSlider data={blogData.slice(0, 4)} />
+          <BlogSlider data={homeArticles} linked={false} />
         </div>
       </section>
       {/* -------- blog slider end */}

@@ -3,9 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import React from "react";
 
-const BlogCard = ({ thumb, date, tag, title, text_muted }) => {
-  return (
-    <Link href={"/blog-single"} className="hover-underline">
+const BlogCard = ({ thumb, date, tag, title, text_muted, linked = true }) => {
+  const content = (
+    <>
       <Image
         src={thumb}
         loading="lazy"
@@ -22,8 +22,8 @@ const BlogCard = ({ thumb, date, tag, title, text_muted }) => {
           )}
         >
           {" "}
-          <small className="text-lg">{date}</small> /{" "}
-          <small className="text-lg">{tag}</small>{" "}
+          <small className="text-lg">{date}</small>
+          {tag && <small className="text-lg">/ {tag}</small>}
         </p>
         <span
           className={cn(
@@ -33,7 +33,13 @@ const BlogCard = ({ thumb, date, tag, title, text_muted }) => {
           {title}
         </span>
       </div>
-    </Link>
+    </>
+  );
+
+  return linked ? (
+    <Link href="/blog-single" className="hover-underline">{content}</Link>
+  ) : (
+    <article>{content}</article>
   );
 };
 

@@ -64,15 +64,10 @@ export default async function HousePage({ params }) {
   }
 
   const isReadyProject = Boolean(house.calculatorData);
-  const projectDetails = house.project_details ?? (
-    Number(house.project_bedrooms) > 0
-      ? [{ label: "спальни", render: house.project_bedrooms }]
-      : []
-  );
-  const projectAreas = house.project_areas ?? [
-    { label: "площадь", render: `${house.project_area.replace(".", ",")} м²` },
-    { label: "базовая цена", render: `${house.project_price} ₽` },
-  ];
+  const projectDetails = [
+    { label: "Спальни", value: house.project_bedrooms },
+    { label: house.project_bathrooms === 1 ? "Санузел" : "Санузлы", value: house.project_bathrooms },
+  ].filter(({ value }) => value > 0);
 
   return (
     <>
@@ -82,7 +77,7 @@ export default async function HousePage({ params }) {
           <div className="container cont-spec">
             <div className="sm:grid lg:grid-cols-[65%_auto] sm:gap-[38px]">
               <div className="relative after:absolute sm:after:-left-12.5 after:-left-5 after:top-1/2 after:-translate-y-1/2 after:w-[1px] sm:after:h-[130%] after:h-[120%] after:bg-primary sm:ml-12.5">
-                <h1 className="-translate-x-7 sm:-translate-x-15 2sm:-translate-x-8 md:-translate-x-14  text-primary-foreground [font-size:_clamp(48px,7vw,130px)] font-extrabold leading-110 xl:-translate-x-20 ">
+                <div className="-translate-x-7 sm:-translate-x-15 2sm:-translate-x-8 md:-translate-x-14  text-primary-foreground [font-size:_clamp(48px,7vw,130px)] font-extrabold leading-110 xl:-translate-x-20 ">
                     <SectionTitle
                         sectionName={house.project_name}
                         sectionTitle={house.project_name}
@@ -90,7 +85,7 @@ export default async function HousePage({ params }) {
                         no_descr={true}
 
                     />
-                </h1>
+                </div>
                 <span className="inline-block w-[300px] h-[1px] bg-primary"></span>
                 <p className="text-2xl sm:text-3xl 2sm:text-4xl !leading-160 text-primary-foreground mt-[18px]">
                   {house.long_description ?? house.project_desc}
@@ -103,41 +98,33 @@ export default async function HousePage({ params }) {
                     "text-secondary-foreground mt-10 2sm:text-6xl text-white"
                   }
                 />
-                <ul className="pb-7.5 pt-[50px] flex lg:flex-col flex-row flex-wrap lg:flex-nowrap gap-x-7 lg:gap-x-0 gap-12 ">
-                  {projectDetails &&
-                    projectDetails
-                      .filter((item) => item.render)
-                      .map((item, index) => (
-                        <li key={index} className={"flex items-end gap-4"}>
-                          <span style={{fontFamily: 'Montserrat-bold'}} className="text-secondary-foreground text-[100px] leading-[100%] text-white font-black w-[70px] flex justify-center items-end">
-                            {item.render}
-                          </span>
-                          <strong className="text-secondary-foreground block text-2xl mb-1.5 text-white uppercase">
-                            {item.label}
-                          </strong>
-                        </li>
-                      ))}
-
-                  {projectAreas && (
-                    <li className={"flex items-end gap-4 md:-translate-y-12"}>
-                        <OutlineSvgText
-                            classnames={`font-[family-name:var(--family)] leading-[100%]  text-white stroke-white w-[70px] flex justify-center items-center`}
-                            classnamesText={"text-[100px] leading-[100%] text-white flex justify-center items-center"}
-                            text={'S'}
-                        />
-
-                      <ul className="flex flex-col items-start justify-start md:pb-3">
-                        {projectAreas
-                          .filter((item) => item.render)
-                          .map((item, index) => (
-                            <li key={index} className="text-secondary-foreground block text-sm  mb-1.5 text-white uppercase">
-                              {item.render} - {item.label}
-                            </li>
-                          ))}
-                      </ul>
+                <ul className="pb-7.5 pt-8 flex flex-wrap lg:flex-col gap-6">
+                  {projectDetails.map(({ label, value }) => (
+                    <li key={label} className="flex items-end gap-4 text-white">
+                      <span className="w-[70px] text-center text-[76px] leading-none font-[family-name:var(--family)]">
+                        {value}
+                      </span>
+                      <strong className="text-xl uppercase mb-1">{label}</strong>
                     </li>
-                  )}
+                  ))}
                 </ul>
+                <div className="flex items-start gap-4 pb-7.5 text-white">
+                  <div aria-hidden="true" className="shrink-0">
+                    <OutlineSvgText
+                      classnames="font-[family-name:var(--family)] stroke-white w-[70px] h-[76px]"
+                      classnamesText="text-[76px]"
+                      text="S"
+                    />
+                  </div>
+                  <dl className="grid gap-1 text-base">
+                    {house.project_areas.map(({ label, value }) => (
+                      <div key={label} className="flex flex-wrap gap-x-2">
+                        <dt>{label}</dt>
+                        <dd className="whitespace-nowrap">{value}&nbsp;м²</dd>
+                      </div>
+                    ))}
+                  </dl>
+                </div>
               </div>
             </div>
           </div>
@@ -162,6 +149,7 @@ export default async function HousePage({ params }) {
             </>
           ) : (
             <>
+              <p className="container pt-10 text-lg">Пример комплектации на базе МКЦ-06</p>
               <Calculator calculatorData={Categories["panel-houses"].houses.find(({ slug }) => slug === "mkc-06").calculatorData} demoProjectName={house.project_name} />
               <Feedback />
             </>

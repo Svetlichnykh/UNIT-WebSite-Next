@@ -1307,9 +1307,11 @@ const Calculator = ({ calculatorData, demoProjectName }) => {
                           <div className="block-choice__title">
                             <div className="block__price">
                               <h5 className="h5">{sub.optionTitle}</h5>
-                              <span className="h5 price-value">
-                                {`+${effectiveValue.toLocaleString()} ₽`}
-                              </span>
+                              {!demoProjectName && (
+                                <span className="h5 price-value">
+                                  {`+${effectiveValue.toLocaleString()} ₽`}
+                                </span>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -1344,10 +1346,12 @@ const Calculator = ({ calculatorData, demoProjectName }) => {
               {demoProjectName ? "УТОЧНИТЬ КОМПЛЕКТАЦИЮ" : "СОХРАНИТЬ РАСЧЁТ НА WA"}
             </Link>
 
-            <span className="button button-yellow-outline disabled">
-              ИТОГО СТОИМОСТЬ:{" "}
-              <b id="summary-global">{total.toLocaleString("ru-RU")} ₽</b>
-            </span>
+            {!demoProjectName && (
+              <span className="button button-yellow-outline disabled">
+                ИТОГО СТОИМОСТЬ:{" "}
+                <b id="summary-global">{total.toLocaleString("ru-RU")} ₽</b>
+              </span>
+            )}
           </div>
         </div>
       </section>

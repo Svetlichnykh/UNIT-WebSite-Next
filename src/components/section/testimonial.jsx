@@ -9,41 +9,28 @@ import SectionTitle from "../ui/sectionTitle";
 import ProgressAndNatigation from "../ui/progressAndNatigation";
 import { cn } from "@/lib/utils";
 
+const reviewsUrl = "https://2gis.ru/khabarovsk/firm/70000001061120093/tab/reviews";
+
 const testimonialData = [
   {
-    id: 1,
-    name: "Sarah Johnson",
-    position: "Modern Spaces Inc.",
-    review:
-      "I was truly impressed by the design expertise of Architronix. They turned my home into a stylish haven, and I couldn't be happier!",
+    name: "Виктория Федосеева",
+    review: "Заказали баню под ключ. Её поставили за несколько часов, затем подключили к сетям. Теперь пользуемся почти каждые выходные.",
   },
   {
-    id: 2,
-    name: "John Smith",
-    position: "Smith & Co. Architecture.",
-    review:
-      "Architronix exceeded my expectations. They took my vision and brought it to life, creating a breathtaking design that perfectly complements my",
+    name: "Анна Сергеевна",
+    review: "Заказали дом в другой город. Монтаж занял 11 дней, офис помог с оформлением. Уже обживаемся: дома тепло и уютно.",
   },
   {
-    id: 3,
-    name: "Emily Roberts",
-    position: "UrbanLiving Interiors",
-    review:
-      "Architronix Interiors transformed my office space into a functional yet aesthetically pleasing environment. Their attention to detail and innovative designs are top-notch",
+    name: "Олежка Яковлев",
+    review: "Выбрали ЮНИТ за готовую отделку. Пользуемся домом полгода, базовые функции умного дома работают хорошо.",
   },
   {
-    id: 4,
-    name: "Sarah Johnson",
-    position: "Modern Spaces Inc.",
-    review:
-      "I was truly impressed by the design expertise of Architronix. They turned my home into a stylish haven, and I couldn't be happier!",
+    name: "Сергей Миронов",
+    review: "Заказали дом для родителей в Приморье. Вопросы решили удалённо, дом привезли с мебелью и помогли подключить к сетям.",
   },
   {
-    id: 5,
-    name: "John Smith",
-    position: "Smith & Co. Architecture.",
-    review:
-      "Architronix exceeded my expectations. They took my vision and brought it to life, creating a breathtaking design that perfectly complements my",
+    name: "Анна Моисеева",
+    review: "Помогли оформить ипотеку и сдали дом под ключ. Понравились панорамные окна и терраса. В доме тепло.",
   },
 ];
 const Testimonial = ({ text_muted, bg_muted }) => {
@@ -84,17 +71,17 @@ const Testimonial = ({ text_muted, bg_muted }) => {
             modules={[Pagination, Navigation]}
             className=""
           >
-            {testimonialData.map(({ id, name, position, review }) => {
+            {testimonialData.map(({ name, review }) => {
               return (
-                <SwiperSlide key={id}>
+                <SwiperSlide key={name}>
                   <div className="flex md:gap-6 gap-2">
-                    <div className="text-secondary-foreground">
+                    <div className="text-secondary-foreground shrink-0" aria-hidden="true">
                       <QuoteIcon />
                     </div>
-                    <div className="mt-16">
+                    <div className="mt-16 min-w-0 flex-1">
                       <p
                         className={cn(
-                          `text-lg text-primary-foreground ${text_muted}`,
+                          `text-lg leading-6 h-[72px] line-clamp-3 text-primary-foreground ${text_muted}`,
                         )}
                       >
                         {review}
@@ -107,13 +94,14 @@ const Testimonial = ({ text_muted, bg_muted }) => {
                         >
                           {name}
                         </h5>
-                        <p
-                          className={cn(
-                            `text-primary-foreground font-medium ${text_muted}`,
-                          )}
+                        <a
+                          href={reviewsUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={cn("text-primary-foreground underline", text_muted)}
                         >
-                          {position}
-                        </p>
+                          Отзывы в 2ГИС
+                        </a>
                       </div>
                     </div>
                   </div>

@@ -35,7 +35,6 @@ const ProjectArchive = () => {
               project_type,
               area,
               client,
-              link,
             }) => {
               if (id % 2 === 0) {
                 return (
@@ -44,7 +43,7 @@ const ProjectArchive = () => {
                     project_desc={project_desc}
                     project_img={project_img}
                     details={[["Вместимость", client], ["Этажность", area], ["Площадь", project_year], ["Направление", project_type]]}
-                    link={link}
+                    requestEstimate
                     project_name={project_name}
                     order={"lg:order-1 order-0"}
                     position={
@@ -61,7 +60,7 @@ const ProjectArchive = () => {
                     project_desc={project_desc}
                     project_img={project_img}
                     details={[["Вместимость", client], ["Этажность", area], ["Площадь", project_year], ["Направление", project_type]]}
-                    link={link}
+                    requestEstimate
                     project_name={project_name}
                     position={
                       "lg:absolute lg:left-0 lg:top-1/2 lg:-translate-y-1/2"

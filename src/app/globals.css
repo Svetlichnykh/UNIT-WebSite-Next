@@ -41,7 +41,7 @@ h4 {
 
 @layer base {
   :root {
-    --family-gotham: "GothamPro", serif;
+    --family-gotham: "Gotham Pro", sans-serif;
     --family: "Montserrat-bold", serif;
     --background: #f9fffc;
 

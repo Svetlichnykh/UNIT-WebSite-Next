@@ -23,7 +23,7 @@ const Gallery = ({ text_muted, bg_muted }) => {
         />
       </div>
 
-      <div className="flex flex-col sm:flex-row lg:flex-nowrap flex-wrap lg:pt-30 2sm:pt-20 pt-14">
+      <div id="house-types" className="scroll-mt-24 flex flex-col sm:flex-row lg:flex-nowrap flex-wrap lg:pt-30 2sm:pt-20 pt-14">
         {galleryData.map(({ id, img, img_desc, img_title, link }) => (
           <Link
             key={id}
